@@ -1,0 +1,7 @@
+qdrant-client
+sentence-transformers
+rank-bm25
+
+[dev]
+pytest
+ruff
