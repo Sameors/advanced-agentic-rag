@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: advanced-agentic-rag
+Version: 0.1.0
+Summary: Advanced Agentic RAG with Hybrid and Multi-Source Search
+Requires-Python: >=3.11
+Requires-Dist: qdrant-client
+Requires-Dist: sentence-transformers
+Requires-Dist: rank-bm25
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
