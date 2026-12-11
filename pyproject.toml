@@ -8,10 +8,12 @@ version = "0.1.0"
 description = "Advanced Agentic RAG with Hybrid and Multi-Source Search"
 requires-python = ">=3.11"
 
+
 dependencies = [
     "qdrant-client",
     "sentence-transformers",
     "rank-bm25",
+    "PyYAML>=6.0,<7.0",
 ]
 
 [project.optional-dependencies]

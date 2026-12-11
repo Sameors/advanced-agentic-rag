@@ -63,3 +63,18 @@ def test_empty_corpus():
 def test_invalid_top_k(retriever):
     with pytest.raises(ValueError):
         retriever.search("Python", top_k=0)
+
+def test_single_document_keyword_match():
+    documents = [
+        Document(
+            id="SEC-104-v2.0",
+            content="Audit logs must be retained for 180 days."
+        )
+    ]
+
+    retriever = BM25Retriever(documents)
+
+    results = retriever.search("audit logs")
+
+    assert len(results) == 1
+    assert results[0].document.id == "SEC-104-v2.0"
