@@ -63,7 +63,8 @@ class BM25Retriever:
         for index in ranked_indices:
             score = float(scores[index])
 
-            if score <= 0:
+            document_tokens = set(self.tokenized_corpus[index])
+            if not document_tokens.intersection(tokens):
                 continue
 
             results.append(

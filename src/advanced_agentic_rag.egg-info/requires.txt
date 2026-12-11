@@ -1,6 +1,7 @@
 qdrant-client
 sentence-transformers
 rank-bm25
+PyYAML<7.0,>=6.0
 
 [dev]
 pytest
