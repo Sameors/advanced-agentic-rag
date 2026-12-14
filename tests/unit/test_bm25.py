@@ -78,3 +78,88 @@ def test_single_document_keyword_match():
 
     assert len(results) == 1
     assert results[0].document.id == "SEC-104-v2.0"
+
+def test_empty_documents_are_excluded():
+    documents = [
+        Document(
+            id="DOC-001",
+            content="Python programming"
+        ),
+        Document(
+            id="DOC-002",
+            content=""
+        ),
+        Document(
+            id="DOC-003",
+            content="Qdrant vector database"
+        ),
+    ]
+
+    retriever = BM25Retriever(documents)
+
+    assert len(retriever.documents) == 2
+    assert retriever.documents[0].id == "DOC-001"
+    assert retriever.documents[1].id == "DOC-003"
+    assert len(retriever.tokenized_corpus) == 2
+
+def test_duplicate_document_ids_raise_error():
+    documents = [
+        Document(
+            id="DOC-001",
+            content="Python programming"
+        ),
+        Document(
+            id="DOC-001",
+            content="Qdrant vector database"
+        ),
+    ]
+
+    with pytest.raises(ValueError,match="Duplicate document IDs found"):
+        BM25Retriever(documents)
+
+    
+def test_all_empty_documents_raise_error():
+    documents = [
+        Document(
+            id="DOC-001",
+            content=""
+        ),
+        Document(
+            id="DOC-002",
+            content="    "
+        ),
+    ]
+
+    with pytest.raises(ValueError,match="no valid documents found"):
+        BM25Retriever(documents)
+
+def test_tokenizer_preserves_enterprise_identifiers():
+
+    indx_result = BM25Retriever._tokenize("SEC-104")
+    assert indx_result == ["sec-104", "sec", "104"]
+
+def test_tokenizer_rejects_partial_identifier_matches():
+
+    indx_result = BM25Retriever._tokenize("XSEC-1045")
+    assert "sec-104" not in indx_result
+
+def test_tokenizer_preserves_system_identifiers():
+
+    indx_result = BM25Retriever._tokenize("SYS-IDM")
+    assert "sys-idm" in indx_result
+
+def test_exact_identifier_ranks_first():
+    documents = [
+        Document(id="DOC-001", content="Security policy SEC-104 defines data retention"),
+        Document(id="DOC-002", content="Security policy SEC-205 defines authentication"),
+        Document(id="DOC-003", content="API specification API-104 defines authentication"),
+    ]
+
+    retriever = BM25Retriever(documents)
+    results = retriever.search("SEC-104")
+    for result in results:
+        print(result.document.id)
+        print(result.score)
+        print(result.source)
+
+
