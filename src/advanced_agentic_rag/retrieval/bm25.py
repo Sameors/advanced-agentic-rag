@@ -10,29 +10,37 @@ class BM25Retriever:
     """Keyword-based document retriever using Okapi BM25."""
 
     def __init__(self, documents: Sequence[Document]):
-        self.documents = list(documents)
+        self.documents = []
+        self.tokenized_corpus = []
+        
+        for doc in documents:
+            tokens = self._tokenize(doc.content)
+            if tokens:
+                self.documents.append(doc)
+                self.tokenized_corpus.append(tokens)
 
         document_ids = [doc.id for doc in self.documents]
-
         if len(document_ids) != len(set(document_ids)):
-            raise ValueError("Document IDs must be unique")
+            raise ValueError("Duplicate document IDs found")
+            
+        if len(documents) > 0 and len(self.documents) == 0:
+            raise ValueError("no valid documents found")
 
-        self.tokenized_corpus = [
-            self._tokenize(doc.content)
-            for doc in self.documents
-        ]
-
-        self.bm25 = (
-            BM25Okapi(self.tokenized_corpus)
-            if self.documents
-            and all(self.tokenized_corpus)
-            else None
-        )
+        if len(self.documents) > 0:
+            self.bm25 = (
+                BM25Okapi(self.tokenized_corpus)
+            )
+        else:
+            self.bm25 = None
 
     @staticmethod
     def _tokenize(text: str) -> list:
         """Normalize text into lowercase word tokens."""
-        return re.findall(r"\w+", text.lower())
+        normalized_text = text.lower()
+        numeric_identifiers = re.findall(r"\b[a-z]{3}-\d{3}\b", normalized_text) 
+        system_identifiers = re.findall(r"\bsys-[a-z]{3,4}\b", normalized_text)
+        words = re.findall(r"\w+", normalized_text)
+        return numeric_identifiers + system_identifiers + words
 
     def search(
         self,

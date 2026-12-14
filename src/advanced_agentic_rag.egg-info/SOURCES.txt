@@ -8,6 +8,8 @@ src/advanced_agentic_rag.egg-info/requires.txt
 src/advanced_agentic_rag.egg-info/top_level.txt
 src/advanced_agentic_rag/core/__init__.py
 src/advanced_agentic_rag/core/models.py
+src/advanced_agentic_rag/examples/search_markdown.py
 src/advanced_agentic_rag/indexing/__init__.py
+src/advanced_agentic_rag/ingestion/markdown.py
 src/advanced_agentic_rag/retrieval/__init__.py
 src/advanced_agentic_rag/retrieval/bm25.py
