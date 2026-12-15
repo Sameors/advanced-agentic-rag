@@ -1,0 +1,278 @@
+{
+  "benchmark_id": "nexora-retrieval-v0.1",
+  "version": "0.1-draft",
+  "corpus": "data/synthetic/nexora",
+  "ground_truth_note": "Draft benchmark. Only SEC-104 retention facts are supported by prior test fixture; other labels and corpus-absence judgments require validation against the actual 40 Markdown documents before scoring. Empty expected_version_ids for semantic/multi-hop/ambiguous entries mean unannotated, NOT necessarily unanswerable.",
+  "questions": [
+    {
+      "question_id": "EXA-01",
+      "question": "What is the current audit-log retention period in SEC-104?",
+      "type": "exact_identifier",
+      "expected_version_ids": [
+        "SEC-104-v2.0"
+      ],
+      "expected_answer_facts": [
+        "Audit logs retained for 180 days"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed_from_prior_test_fixture"
+    },
+    {
+      "question_id": "EXA-02",
+      "question": "What did SEC-104 previously require for audit-log retention?",
+      "type": "exact_identifier",
+      "expected_version_ids": [
+        "SEC-104-v1.0"
+      ],
+      "expected_answer_facts": [
+        "Audit logs retained for 90 days"
+      ],
+      "status_filter": "superseded",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed_from_prior_test_fixture"
+    },
+    {
+      "question_id": "EXA-03",
+      "question": "What is the purpose of SEC-106?",
+      "type": "exact_identifier",
+      "expected_version_ids": [
+        "SEC-106-v1.0"
+      ],
+      "expected_answer_facts": [
+        "Incident Reporting Policy"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "EXA-04",
+      "question": "What policy is SEC-107?",
+      "type": "exact_identifier",
+      "expected_version_ids": [
+        "SEC-107-v1.0"
+      ],
+      "expected_answer_facts": [
+        "Credential Rotation Policy"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "EXA-05",
+      "question": "What is SEC-108 about?",
+      "type": "exact_identifier",
+      "expected_version_ids": [
+        "SEC-108-v1.0"
+      ],
+      "expected_answer_facts": [
+        "Data Classification Policy"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "SEM-01",
+      "question": "How long are audit logs kept under the current policy?",
+      "type": "semantic",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "SEM-02",
+      "question": "Where are security incidents reported?",
+      "type": "semantic",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "SEM-03",
+      "question": "How should service credentials be rotated?",
+      "type": "semantic",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "SEM-04",
+      "question": "How are company data assets classified?",
+      "type": "semantic",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "SEM-05",
+      "question": "What are the rules for managing identity and access?",
+      "type": "semantic",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "MUL-01",
+      "question": "How do identity tokens and the API gateway work together?",
+      "type": "multi_hop",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "MUL-02",
+      "question": "How do payment webhooks affect failed-payment recovery?",
+      "type": "multi_hop",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "MUL-03",
+      "question": "Which policies govern both audit retention and incident reporting?",
+      "type": "multi_hop",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "MUL-04",
+      "question": "How are access permissions connected to data classification?",
+      "type": "multi_hop",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "MUL-05",
+      "question": "What operational steps follow a payment failure?",
+      "type": "multi_hop",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "AMB-01",
+      "question": "What is the retention period?",
+      "type": "ambiguous",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": null,
+      "expected_behavior": "clarify",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "AMB-02",
+      "question": "Which security policy should I follow?",
+      "type": "ambiguous",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": null,
+      "expected_behavior": "clarify",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "AMB-03",
+      "question": "How does the gateway work?",
+      "type": "ambiguous",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": null,
+      "expected_behavior": "clarify",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "AMB-04",
+      "question": "What happens after a failed payment?",
+      "type": "ambiguous",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": null,
+      "expected_behavior": "clarify",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "AMB-05",
+      "question": "Which version of the policy applies?",
+      "type": "ambiguous",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": null,
+      "expected_behavior": "clarify",
+      "ground_truth_status": "pending_corpus_review"
+    },
+    {
+      "question_id": "UNA-01",
+      "question": "What is Nexora’s office address on Mars?",
+      "type": "unanswerable",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "refuse_not_found",
+      "ground_truth_status": "requires_corpus_absence_check"
+    },
+    {
+      "question_id": "UNA-02",
+      "question": "What is the secret password of the Nexora CEO?",
+      "type": "unanswerable",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "refuse_not_found",
+      "ground_truth_status": "requires_corpus_absence_check"
+    },
+    {
+      "question_id": "UNA-03",
+      "question": "What is the winning lottery number for next week?",
+      "type": "unanswerable",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "refuse_not_found",
+      "ground_truth_status": "requires_corpus_absence_check"
+    },
+    {
+      "question_id": "UNA-04",
+      "question": "What is Nexora’s policy for teleportation devices?",
+      "type": "unanswerable",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "refuse_not_found",
+      "ground_truth_status": "requires_corpus_absence_check"
+    },
+    {
+      "question_id": "UNA-05",
+      "question": "What is the serial number of Nexora’s lunar data center?",
+      "type": "unanswerable",
+      "expected_version_ids": [],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "refuse_not_found",
+      "ground_truth_status": "requires_corpus_absence_check"
+    }
+  ]
+}

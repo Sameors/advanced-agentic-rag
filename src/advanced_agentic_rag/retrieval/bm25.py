@@ -46,6 +46,7 @@ class BM25Retriever:
         self,
         query: str,
         top_k: int = 5,
+        status: str | None = None,
     ) -> list:
     
         if top_k <= 0:
@@ -74,10 +75,14 @@ class BM25Retriever:
             document_tokens = set(self.tokenized_corpus[index])
             if not document_tokens.intersection(tokens):
                 continue
+            
+            document = self.documents[index]
+            if status is not None and document.metadata.get("status") != status:
+                continue
 
             results.append(
                 SearchResult(
-                    document=self.documents[index],
+                    document=document,
                     score=score,
                     source="bm25",
                 )
