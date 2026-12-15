@@ -163,3 +163,26 @@ def test_exact_identifier_ranks_first():
         print(result.source)
 
 
+def test_search_filters_by_status():
+    documents = [
+        Document(id="SEC-104-v1.0", content="Audit logs retained for 90 days", metadata={"status": "superseded"}),
+        Document(id="SEC-104-v2.0", content="Audit logs retained for 180 days", metadata={"status": "active"}),
+        Document(id="SEC-105-v1.0", content="IdentityHub authentication policy", metadata={"status": "active"}),
+    ]
+
+    retriever = BM25Retriever(documents)
+    results = retriever.search("Audit logs retention", status="active")
+    assert all(result.document.metadata["status"] == "active" for result in results)
+    
+def test_search_filters_superseded_documents():
+    documents = [
+        Document(id="SEC-104-v1.0", content="Audit logs retained for 90 days", metadata={"status": "superseded"}),
+        Document(id="SEC-104-v2.0", content="Audit logs retained for 180 days", metadata={"status": "active"}),
+        Document(id="SEC-105-v1.0", content="IdentityHub authentication policy", metadata={"status": "active"}),
+    ]
+
+    retriever = BM25Retriever(documents)
+    results = retriever.search("Audit logs retention", status="superseded")
+    assert all(result.document.metadata["status"] == "superseded" for result in results)
+    assert any(result.document.id == "SEC-104-v1.0" for result in results)
+    assert all(result.document.id != "SEC-104-v2.0" for result in results)
