@@ -6,8 +6,13 @@ def load_golden_questions(path: Path) -> list[dict]:
         data = json.load(file)
 
     questions = data["questions"]
+    seen_ids = set()
     for question in questions:
-        if not question.get("question_id"):
+        question_id = question.get("question_id")
+        if not question_id:
             raise ValueError("Golden question is missing a question_id")
+        if question_id in seen_ids:
+            raise ValueError(f"Duplicate question_id found: {question_id}")
+        seen_ids.add(question_id)
     return questions
 
