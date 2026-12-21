@@ -180,14 +180,6 @@ We began with a working BM25 retriever and asked whether its results were useful
 
 Our implementation has the machinery to measure retrieval. The recorded baseline is useful, but the draft labels still need independent verification.
 
-### Check your understanding
-
-1. Why do passing unit tests not prove high retrieval quality?
-2. Why are only 15 of the 25 golden questions evaluated by the current runner?
-3. How can Recall@5 be 100% while Precision@5 is 20%?
-4. What does MRR@5 emphasize that recall does not?
-5. Why is `check_benchmark_readiness()` different from `validate_benchmark()`?
-6. What would you inspect before deciding that SEM-04 is a genuine retrieval failure?
 
 ## Where we go next
 
