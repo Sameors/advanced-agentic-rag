@@ -181,14 +181,6 @@ SEM-04 is a useful case because the program ran, but the returned results did no
 
 The central lesson is not “BM25 is broken.” It is that **retrieval quality must be investigated through evidence across the entire pipeline**.
 
-### Check your understanding
-
-1. Why is a zero Recall@5 score not enough to identify a root cause?
-2. What does DF=40 mean in a 40-document corpus?
-3. Why can `-0.0618` rank ahead of `-0.0768`?
-4. What is the difference between corpus index 22 and retrieval rank 22?
-5. Why must we verify `SEC-108-v1.0` against the actual question before treating SEM-04 as a confirmed retrieval failure?
-6. Which observations would you record before trying a new scoring or tokenization strategy?
 
 ## Where we go next
 

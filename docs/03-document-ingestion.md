@@ -176,13 +176,6 @@ We began with a folder of Markdown files and a question about Nexora's classific
 - Lifecycle and version rules influence which sources are applicable.
 - Tests must tell us whether a failure occurred before or during ranking.
 
-### Check your understanding
-
-1. Why can't BM25 automatically search a directory of Markdown files without preparation?
-2. What is the difference between document body text and metadata?
-3. Why might a superseded policy score highly even though it should not answer a current-policy question?
-4. How would you distinguish a missing document from a poorly ranked document?
-5. Which tests would you inspect before changing the BM25 ranking logic?
 
 ## Where we go next
 

@@ -268,14 +268,6 @@ Finally, we connected retrieval to generation to understand the broader RAG patt
 - **Generation** can turn selected evidence into a readable response.
 - **Evaluation and safeguards** help us discover when any of those steps fail.
 
-### Check your understanding
-
-1. Why might an LLM explain data classification correctly but still answer Nexora's policy question incorrectly?
-2. Why is a superseded document a problem even when its text matches the query?
-3. What does BM25 return, and what does it *not* return?
-4. Why might a word appearing in every document be less useful for ranking?
-5. Does Recall@5 tell us whether a generated answer is correct?
-6. Which parts of the conceptual RAG architecture are actually included in BM25 V1?
 
 ## Where we go next
 
