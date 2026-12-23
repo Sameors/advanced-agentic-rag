@@ -1,11 +1,12 @@
-"""On-camera demo for episode 1. Uses only the public advanced-agentic-rag code.
+"""Demo for episode 1 of RAG Explained.
 
 Run from the root of the advanced-agentic-rag repository:
 
-    python demo_ep01.py 1        search every version (old policy ranks first)
-    python demo_ep01.py 2        search active documents only
-    python demo_ep01.py 3        same question in everyday words (search fails)
-    python demo_ep01.py test     check which documents 15 test questions find
+    python demo/demo_ep01.py 1        search every version (old policy ranks first)
+    python demo/demo_ep01.py 2        search active documents only
+    python demo/demo_ep01.py 3        same question in everyday words (search fails)
+    python demo/demo_ep01.py test     check which documents 15 test questions find
+    python demo/demo_ep01.py ask "your own question"
 
 Every step is retrieval only. Nothing here calls a model or writes an answer.
 """
@@ -13,6 +14,8 @@ Every step is retrieval only. Nothing here calls a model or writes an answer.
 import json
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from advanced_agentic_rag.evaluation.runner import evaluate_retrieval_questions
 from advanced_agentic_rag.ingestion.corpus import load_corpus
@@ -53,7 +56,7 @@ def show_test(retriever):
 
 def main():
     step = sys.argv[1] if len(sys.argv) > 1 else ""
-    if step not in {"1", "2", "3", "test"}:
+    if step not in {"1", "2", "3", "test", "ask"} or (step == "ask" and len(sys.argv) < 3):
         sys.exit(__doc__)
     if not CORPUS.is_dir():
         sys.exit("Run this from the root of the advanced-agentic-rag repository.")
@@ -73,6 +76,8 @@ def main():
         ids = [result.document.id for result in ranked]
         position = ids.index("SEC-104-v2.0") + 1
         print(f"SEC-104-v2.0 is number {position} of {len(ids)} active documents\n")
+    elif step == "ask":
+        show(retriever, " ".join(sys.argv[2:]), status="active", top_k=5)
     else:
         show_test(retriever)
 
