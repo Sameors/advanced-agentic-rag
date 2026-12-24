@@ -1,6 +1,6 @@
 # Chapter 7: BM25 V1 Conclusions
 
-**Previous:** [Chapter 6: Debugging BM25 Retrieval](06-bm25-debugging-draft.md)  
+**Previous:** [Chapter 6: Debugging BM25 Retrieval](06-bm25-debugging.md)  
 **Documentation index:** [Documentation home](README.md)
 
 ## 1. Why close a first version deliberately?
@@ -100,7 +100,7 @@ Because -0.061796 is greater than -0.076766, the FAQ could rank above the policy
 
 This investigation demonstrates that **shared vocabulary, tokenization, corpus statistics, and document-length normalization can produce unintuitive lexical rankings**. It does not prove that one factor alone caused SEM-04, nor that `SEC-108-v1.0` is the only correct relevant document. That relevance judgment still requires reading the source documents.
 
-For the detailed walkthrough, see [Chapter 6](06-bm25-debugging-draft.md).
+For the detailed walkthrough, see [Chapter 6](06-bm25-debugging.md).
 
 ## 7. What the benchmark does not yet prove
 
@@ -163,5 +163,5 @@ The most important lesson is methodological: **separate what the code does, what
 
 ---
 
-**Previous:** [Chapter 6: Debugging BM25 Retrieval](06-bm25-debugging-draft.md)  
+**Previous:** [Chapter 6: Debugging BM25 Retrieval](06-bm25-debugging.md)  
 **Back to:** [Documentation index](README.md)
