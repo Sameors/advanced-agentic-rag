@@ -51,8 +51,3 @@ def aggregate_evaluation_results(results):
             "precision_at_k": sum(precision_at_k_values) / len(precision_at_k_values),
             "reciprocal_rank_at_k": sum(reciprocal_rank_at_k_values) / len(reciprocal_rank_at_k_values),
         }
-    return {
-        "recall_at_k": 0.0,
-        "precision_at_k": 0.0,
-        "reciprocal_rank_at_k": 0.0,
-    }

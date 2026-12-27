@@ -1,7 +1,7 @@
 import pytest
 
-from src.advanced_agentic_rag.core.models import Document
-from src.advanced_agentic_rag.retrieval.bm25 import BM25Retriever
+from advanced_agentic_rag.core.models import Document
+from advanced_agentic_rag.retrieval.bm25 import BM25Retriever
 
 
 @pytest.fixture

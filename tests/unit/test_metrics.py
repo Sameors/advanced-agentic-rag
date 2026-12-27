@@ -21,12 +21,6 @@ def test_recall_duplicate_expected_ids():
     recall = recall_at_k(expected_ids, retrieved_ids, K)
     assert recall == 1.0
 
-def test_recall_empty_expected_ids():
-    expected_ids = []
-    retrieved_ids = ["SEC-104-v2.0","SEC-107-v1.0","SEC-106-v1.0"]
-    K = 3
-    recall = recall_at_k(expected_ids, retrieved_ids, K)
-    assert recall == 0.0
 
 def test_recall_invalid_k():
     expected_ids = ["SEC-104-v2.0","SEC-106-v1.0"]

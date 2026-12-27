@@ -12,7 +12,7 @@ def recall_at_k(
     expected_set = set(expected_ids)
     retrieved_set = set(retrieved_ids[:k])
     intersection = expected_set & retrieved_set
-    return len(intersection) / len(expected_set) if expected_set else 0.0
+    return len(intersection) / len(expected_set)
 
 def precision_at_k(expected_ids, retrieved_ids, k):
     if k <= 0:
