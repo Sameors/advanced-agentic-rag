@@ -2,7 +2,7 @@
   "benchmark_id": "nexora-retrieval-v0.1",
   "version": "0.1-draft",
   "corpus": "data/synthetic/nexora",
-  "ground_truth_note": "Draft benchmark. Only SEC-104 retention facts are supported by prior test fixture; other labels and corpus-absence judgments require validation against the actual 40 Markdown documents before scoring. Empty expected_version_ids for semantic/multi-hop/ambiguous entries mean unannotated, NOT necessarily unanswerable.",
+  "ground_truth_note": "All 15 retrieval questions were checked against the 40 Markdown documents (EXA-01 and EXA-02 earlier, the other 13 on 2026-12-27). A document counts as correct if its title and purpose own the topic of the question; it does not have to contain the answer. An empty expected_answer_facts list on a confirmed question means the documents do not contain the answer. Not checked blind: search results were already known for SEM-04, MUL-01, MUL-02, MUL-03, MUL-04 and MUL-05. The ambiguous and unanswerable questions are not checked yet and are not scored.",
   "questions": [
     {
       "question_id": "EXA-01",
@@ -81,7 +81,7 @@
       "expected_version_ids": [
         "SEC-104-v2.0"
       ],
-      "expected_answer_facts": [],
+      "expected_answer_facts": ["Audit logs retained for 180 days"],
       "status_filter": "active",
       "expected_behavior": "retrieve",
       "ground_truth_status": "confirmed"
@@ -144,12 +144,17 @@
       "question": "How do identity tokens and the API gateway work together?",
       "type": "multi_hop",
       "expected_version_ids": [
-        "ADR-201-v1.0"
+        "ADR-201-v1.0",
+        "ADR-206-v1.0"
       ],
-      "expected_answer_facts": [],
+      "expected_answer_facts": [
+              "IdentityHub issues the tokens",
+              "API Gateway validates the tokens before routing protected requests",
+              "API Gateway rejects invalid credentials"
+                                ],
       "status_filter": "active",
       "expected_behavior": "retrieve",
-      "ground_truth_status": "pending_corpus_review"
+      "ground_truth_status": "confirmed"
     },
     {
       "question_id": "MUL-02",
@@ -159,10 +164,12 @@
         "TEC-402-v1.0",
         "RUN-301-v1.0"
       ],
-      "expected_answer_facts": [],
+      "expected_answer_facts": ["After a failed subscription payment, PaymentGateway emits a failure event.",
+                            "BillingFlow starts the dunning workflow and schedules a retry after 24 hours, followed by a second retry after 72 hours.",
+                            "CustomerCore receives account-status updates."],
       "status_filter": "active",
       "expected_behavior": "retrieve",
-      "ground_truth_status": "pending_corpus_review"
+      "ground_truth_status": "confirmed"
     },
     {
       "question_id": "MUL-03",
@@ -172,10 +179,10 @@
         "SEC-104-v2.0",
         "SEC-106-v1.0"
       ],
-      "expected_answer_facts": [],
+      "expected_answer_facts": ["Data Retention Policy", "Incident Reporting Policy"],
       "status_filter": "active",
       "expected_behavior": "retrieve",
-      "ground_truth_status": "pending_corpus_review"
+      "ground_truth_status": "confirmed"
     },
     {
       "question_id": "MUL-04",
@@ -188,7 +195,7 @@
       "expected_answer_facts": [],
       "status_filter": "active",
       "expected_behavior": "retrieve",
-      "ground_truth_status": "pending_corpus_review"
+      "ground_truth_status": "confirmed"
     },
     {
       "question_id": "MUL-05",
@@ -197,10 +204,14 @@
       "expected_version_ids": [
         "RUN-301-v1.0"
       ],
-      "expected_answer_facts": [],
+      "expected_answer_facts":  [
+              "PaymentGateway emits a failure event",
+              "BillingFlow starts the dunning workflow and retries after 24 hours, then again after 72 hours",
+              "CustomerCore receives account-status updates"
+            ],
       "status_filter": "active",
       "expected_behavior": "retrieve",
-      "ground_truth_status": "pending_corpus_review"
+      "ground_truth_status": "confirmed"
     },
     {
       "question_id": "AMB-01",
