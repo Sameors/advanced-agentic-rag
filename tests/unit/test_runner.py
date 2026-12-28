@@ -45,6 +45,8 @@ def test_evaluate_question():
     assert result["reciprocal_rank_at_k"] == 1.0
     assert result["question_type"] == "exact_identifier"
     assert result["expected_ids"] == ["SEC-104-v2.0"]
+    assert result["recall_at_1"] == 1.0
+    assert result["recall_at_3"] == 1.0
 
     
 def test_evaluate_retrieval_questions_complete():
@@ -126,6 +128,8 @@ def test_aggregate_evaluation_results():
             "recall_at_k": 1.0,
             "precision_at_k": 0.2,
             "reciprocal_rank_at_k": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
         },
         {
             "question_id": "SEM-01",
@@ -133,6 +137,8 @@ def test_aggregate_evaluation_results():
             "recall_at_k": 0.5,
             "precision_at_k": 0.2,
             "reciprocal_rank_at_k": 0.5,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.5,
         },
         {
             "question_id": "MUL-01",
@@ -140,10 +146,14 @@ def test_aggregate_evaluation_results():
             "recall_at_k": 0.0,
             "precision_at_k": 0.0,
             "reciprocal_rank_at_k": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.0,
         },
     ]
     aggregated = aggregate_evaluation_results(results)
     assert aggregated["recall_at_k"] == pytest.approx(0.5, rel=1e-2)
+    assert aggregated["recall_at_1"] == pytest.approx(0.3333, rel=1e-2)
+    assert aggregated["recall_at_3"] == pytest.approx(0.5, rel=1e-2)
     assert aggregated["precision_at_k"] == pytest.approx(0.1333, rel=1e-2)
     assert aggregated["reciprocal_rank_at_k"] == pytest.approx(0.5, rel=1e-2)
 
