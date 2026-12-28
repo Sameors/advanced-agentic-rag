@@ -22,7 +22,7 @@ from advanced_agentic_rag.ingestion.corpus import load_corpus
 from advanced_agentic_rag.retrieval.bm25 import BM25Retriever
 
 CORPUS = Path("data/synthetic/nexora")
-QUESTIONS = Path("evals/golden_questions.json")
+QUESTIONS = Path("demo/golden_questions_ep01_ep02.json")
 QUESTION = "What is Nexora's audit log retention period?"
 REPHRASED = "How long does Nexora keep audit logs?"
 

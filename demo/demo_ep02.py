@@ -27,7 +27,7 @@ from advanced_agentic_rag.ingestion.corpus import load_corpus
 from advanced_agentic_rag.retrieval.bm25 import BM25Retriever
 
 CORPUS = Path("data/synthetic/nexora")
-QUESTIONS = Path("evals/golden_questions.json")
+QUESTIONS = Path("demo/golden_questions_ep01_ep02.json")
 QUESTION_ID = "SEM-04"
 FIVE = ["SEC-104-v2.0", "SEC-105-v1.0", "SEC-106-v1.0", "SEC-107-v1.0", "SEC-108-v1.0"]
 COPIED = "confirms its version and classification"
