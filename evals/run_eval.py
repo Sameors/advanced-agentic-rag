@@ -22,8 +22,23 @@ def main():
     retriever = BM25Retriever(documents)
     evaluation_results = evaluate_retrieval_questions(questions,retriever,k=5,)
     print(f"Documents: {len(documents)}, Questions: {len(questions)}, Evaluated: {len(evaluation_results)}")
-    summary = aggregate_evaluation_results(evaluation_results)
-    print(summary)
+    #summary = aggregate_evaluation_results(evaluation_results)
+    #print(summary)
+    #semantic_results = [q for q in evaluation_results if q["question_type"] == "semantic"]
+    #semantic_summary = aggregate_evaluation_results(semantic_results)
+    #print(f"Semantic Summary: {semantic_summary}")
+    question_types = ["all", "exact_identifier" ,"semantic",  "multi_hop",]
+    rows = []
+    for t in question_types:
+        if t == "all":
+            row_results = aggregate_evaluation_results(evaluation_results)
+        else:
+            filtered_results = [q for q in evaluation_results if q["question_type"] == t]
+            row_results = aggregate_evaluation_results(filtered_results)
+        row_results["type"] = t
+        rows.append(row_results)
+    print(rows)
+    
    
 if __name__ == "__main__":  
     main()
