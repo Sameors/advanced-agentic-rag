@@ -100,4 +100,10 @@ def test_mean_reciprocal_rank_empty_scores():
     scores = []
     with pytest.raises(ValueError, match="scores must not be empty"):
         mrr = mean_reciprocal_rank(scores)
-    
+
+def test_reciprocal_rank_outside_top_k():
+    expected_ids = ["SEC-106-v1.0"]
+    retrieved_ids = ["SEC-107-v1.0","SEC-104-v2.0","SEC-108-v1.0","SEC-109-v1.0","SEC-105-v1.0","SEC-106-v1.0"]
+    K = 5
+    rr = reciprocal_rank_at_k(expected_ids, retrieved_ids, K)
+    assert rr == 0.0
