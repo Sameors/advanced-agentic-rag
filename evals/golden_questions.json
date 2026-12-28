@@ -2,7 +2,7 @@
   "benchmark_id": "nexora-retrieval-v0.1",
   "version": "0.1-draft",
   "corpus": "data/synthetic/nexora",
-  "ground_truth_note": "All 15 retrieval questions were checked against the 40 Markdown documents (EXA-01 and EXA-02 earlier, the other 13 on 2026-12-27). A document counts as correct if its title and purpose own the topic of the question; it does not have to contain the answer. An empty expected_answer_facts list on a confirmed question means the documents do not contain the answer. Not checked blind: search results were already known for SEM-04, MUL-01, MUL-02, MUL-03, MUL-04 and MUL-05. The ambiguous and unanswerable questions are not checked yet and are not scored.",
+  "ground_truth_note": "30 retrieval questions are confirmed against the 40 Markdown documents: EXA-01 and EXA-02 earlier, 13 on 2026-12-27 and 15 new ones on 2026-12-28. A document counts as correct if its title and purpose own the topic of the question; it does not have to contain the answer. An empty expected_answer_facts list on a confirmed question means the documents do not contain the answer. Not checked blind: search results were already known for SEM-04 and MUL-01 to MUL-05. SEM-06 to SEM-16 and MUL-06 to MUL-09 were written before running the search on them and avoid the key words of the document titles.The ambiguous and unanswerable questions (AMB, UNA) are not checked yet, are not scored and belong to Ep. 12.",
   "questions": [
     {
       "question_id": "EXA-01",
@@ -81,7 +81,9 @@
       "expected_version_ids": [
         "SEC-104-v2.0"
       ],
-      "expected_answer_facts": ["Audit logs retained for 180 days"],
+      "expected_answer_facts": [
+        "Audit logs retained for 180 days"
+      ],
       "status_filter": "active",
       "expected_behavior": "retrieve",
       "ground_truth_status": "confirmed"
@@ -117,12 +119,14 @@
       "expected_version_ids": [
         "SEC-108-v1.0"
       ],
-      "expected_answer_facts": ["Identify the classification event and record its timestamp and correlation identifier",
-                      "Confirm the affected system and document version",
-                      "Validate required approvals, execute the workflow and record the outcome",
-                      "Escalate unresolved exceptions to Information Security",
-                      "Preserve an audit trail and do not bypass access controls",
-                      "Exceptions require documented approval and follow-up review"],
+      "expected_answer_facts": [
+        "Identify the classification event and record its timestamp and correlation identifier",
+        "Confirm the affected system and document version",
+        "Validate required approvals, execute the workflow and record the outcome",
+        "Escalate unresolved exceptions to Information Security",
+        "Preserve an audit trail and do not bypass access controls",
+        "Exceptions require documented approval and follow-up review"
+      ],
       "status_filter": "active",
       "expected_behavior": "retrieve",
       "ground_truth_status": "confirmed"
@@ -148,10 +152,10 @@
         "ADR-206-v1.0"
       ],
       "expected_answer_facts": [
-              "IdentityHub issues the tokens",
-              "API Gateway validates the tokens before routing protected requests",
-              "API Gateway rejects invalid credentials"
-                                ],
+        "IdentityHub issues the tokens",
+        "API Gateway validates the tokens before routing protected requests",
+        "API Gateway rejects invalid credentials"
+      ],
       "status_filter": "active",
       "expected_behavior": "retrieve",
       "ground_truth_status": "confirmed"
@@ -164,9 +168,11 @@
         "TEC-402-v1.0",
         "RUN-301-v1.0"
       ],
-      "expected_answer_facts": ["After a failed subscription payment, PaymentGateway emits a failure event.",
-                            "BillingFlow starts the dunning workflow and schedules a retry after 24 hours, followed by a second retry after 72 hours.",
-                            "CustomerCore receives account-status updates."],
+      "expected_answer_facts": [
+        "After a failed subscription payment, PaymentGateway emits a failure event.",
+        "BillingFlow starts the dunning workflow and schedules a retry after 24 hours, followed by a second retry after 72 hours.",
+        "CustomerCore receives account-status updates."
+      ],
       "status_filter": "active",
       "expected_behavior": "retrieve",
       "ground_truth_status": "confirmed"
@@ -179,7 +185,10 @@
         "SEC-104-v2.0",
         "SEC-106-v1.0"
       ],
-      "expected_answer_facts": ["Data Retention Policy", "Incident Reporting Policy"],
+      "expected_answer_facts": [
+        "Data Retention Policy",
+        "Incident Reporting Policy"
+      ],
       "status_filter": "active",
       "expected_behavior": "retrieve",
       "ground_truth_status": "confirmed"
@@ -204,11 +213,69 @@
       "expected_version_ids": [
         "RUN-301-v1.0"
       ],
-      "expected_answer_facts":  [
-              "PaymentGateway emits a failure event",
-              "BillingFlow starts the dunning workflow and retries after 24 hours, then again after 72 hours",
-              "CustomerCore receives account-status updates"
-            ],
+      "expected_answer_facts": [
+        "PaymentGateway emits a failure event",
+        "BillingFlow starts the dunning workflow and retries after 24 hours, then again after 72 hours",
+        "CustomerCore receives account-status updates"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "MUL-06",
+      "question": "A client's yearly plan ran out because their card was declined. What do we do about the plan, and when do we try the card again?",
+      "type": "multi_hop",
+      "expected_version_ids": [
+        "RUN-309-v1.0",
+        "BUS-504-v1.0"
+      ],
+      "expected_answer_facts": [
+        "First retry after 24 hours",
+        "Second retry after 72 hours"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "MUL-07",
+      "question": "An inspector asks why we keep activity records the way we do, and what each record contains.",
+      "type": "multi_hop",
+      "expected_version_ids": [
+        "ADR-204-v1.0",
+        "TEC-406-v1.0"
+      ],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "MUL-08",
+      "question": "Nobody could sign in this morning. It works again, but one client still can't get in. What do we do about the failure, and what do we tell her?",
+      "type": "multi_hop",
+      "expected_version_ids": [
+        "RUN-302-v1.0",
+        "FAQ-603-v1.0"
+      ],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "MUL-09",
+      "question": "A client cancelled and wants 800 credits back. Which department handles it, and who has to say yes to that amount?",
+      "type": "multi_hop",
+      "expected_version_ids": [
+        "BUS-501-v1.0",
+        "BUS-502-v1.0"
+      ],
+      "expected_answer_facts": [
+        "Finance & Billing",
+        "Adjustments above 500 credits require Finance approval"
+      ],
       "status_filter": "active",
       "expected_behavior": "retrieve",
       "ground_truth_status": "confirmed"
@@ -312,6 +379,149 @@
       "status_filter": "active",
       "expected_behavior": "refuse_not_found",
       "ground_truth_status": "requires_corpus_absence_check"
+    },
+    {
+      "question_id": "SEM-06",
+      "question": "Nobody in the company can sign in this morning. What should we do?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "RUN-302-v1.0"
+      ],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "SEM-07",
+      "question": "I cancelled my contract and want my money back. Which department handles this?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "BUS-501-v1.0"
+      ],
+      "expected_answer_facts": [
+        "Finance & Billing"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "SEM-08",
+      "question": "I'd like to give a client 300 credits as a goodwill gesture. Who has to say yes?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "BUS-502-v1.0"
+      ],
+      "expected_answer_facts": [
+        "Adjustments up to 500 credits require a team lead"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "SEM-09",
+      "question": "A client says this month's bill is too high and should be the same as last month. How do I handle this complaint?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "BUS-503-v1.0"
+      ],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "SEM-10",
+      "question": "A client says someone changed her name in our system. How do I pull out the records that show who did it?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "RUN-306-v1.0"
+      ],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "SEM-11",
+      "question": "The portal takes 5 to 10 minutes to load during peak hours, and customers are complaining. Which team handles this?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "RUN-308-v1.0"
+      ],
+      "expected_answer_facts": [
+        "IT & Infrastructure"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "SEM-12",
+      "question": "A client needs their bills for the last two months. Where can they get a copy?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "FAQ-604-v1.0"
+      ],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "SEM-13",
+      "question": "We signed a new client last week, but the setup stopped halfway. Which team gets it going again?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "RUN-307-v1.0"
+      ],
+      "expected_answer_facts": [
+        "IT & Infrastructure"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "SEM-14",
+      "question": "I can't solve a client's problem myself. How do I hand it over to someone else?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "FAQ-605-v1.0"
+      ],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "SEM-15",
+      "question": "A client's card was declined yesterday. When do we try to charge it again?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "BUS-504-v1.0"
+      ],
+      "expected_answer_facts": [
+        "First retry after 24 hours",
+        "Second retry after 72 hours"
+      ],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
+    },
+    {
+      "question_id": "SEM-16",
+      "question": "Our app gets a number back instead of data when it calls Nexora. Where can I look up what it means?",
+      "type": "semantic",
+      "expected_version_ids": [
+        "TEC-408-v1.0"
+      ],
+      "expected_answer_facts": [],
+      "status_filter": "active",
+      "expected_behavior": "retrieve",
+      "ground_truth_status": "confirmed"
     }
   ]
 }

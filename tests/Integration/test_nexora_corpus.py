@@ -25,14 +25,14 @@ def test_nexora_benchmark_integration():
     questions = load_golden_questions(golden_benchmark)
     assert len(errors) == 0
     assert len(documents) == 40
-    assert len(questions) == 25
+    assert len(questions) == 40
     validate_benchmark(questions, documents)
     incomplete_ids = check_benchmark_readiness(questions)
     print(f"Incomplete retrieval questions: {incomplete_ids}")
     print(f"Number of incomplete questions: {len(incomplete_ids)}")
     retriever = BM25Retriever(documents)
     retrieval_questions = select_retrieval_questions(questions)
-    assert len(retrieval_questions) == 15
+    assert len(retrieval_questions) == 30
     evaluation_results = evaluate_retrieval_questions(questions,retriever,k=5,)
     for result in evaluation_results:
         print(result)
