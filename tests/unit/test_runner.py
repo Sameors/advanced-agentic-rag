@@ -34,6 +34,7 @@ def test_evaluate_question():
         "expected_version_ids": ["SEC-104-v2.0"],
         "status_filter": "active",
         "expected_behavior": "retrieve",
+        "type": "exact_identifier",
     }
     result = evaluate_question(question, retriever, k=5)
     assert result["question_id"] == "EXA-01"
@@ -42,6 +43,9 @@ def test_evaluate_question():
     assert result["recall_at_k"] == 1.0
     assert result["precision_at_k"] == 0.2
     assert result["reciprocal_rank_at_k"] == 1.0
+    assert result["question_type"] == "exact_identifier"
+    assert result["expected_ids"] == ["SEC-104-v2.0"]
+
     
 def test_evaluate_retrieval_questions_complete():
     questions = [
@@ -51,6 +55,7 @@ def test_evaluate_retrieval_questions_complete():
              "expected_version_ids": ["SEC-104-v2.0"],
              "status_filter": "active",
              "expected_behavior": "retrieve",
+             "type": "exact_identifier",
          },
         {
              "question_id": "AMB-01",
@@ -58,6 +63,7 @@ def test_evaluate_retrieval_questions_complete():
              "expected_version_ids": [],
              "status_filter": "active",
              "expected_behavior": "clarify",
+             "type": "ambiguous",
          },
         {
             "question_id": "EXA-02",
@@ -65,6 +71,7 @@ def test_evaluate_retrieval_questions_complete():
             "expected_version_ids": ["SEC-104-v1.0"],
             "status_filter": "superseded",
             "expected_behavior": "retrieve",
+            "type": "exact_identifier",
         },
         ]
     retriever = BM25Retriever(documents=[
