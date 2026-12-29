@@ -32,8 +32,15 @@ def main():
             row_results = aggregate_evaluation_results(filtered_results)
         row_results["type"] = t
         rows.append(row_results)
-    print(rows)
-    
+    return rows
+
+def print_row(row):
+    print(f"{row['type']:<18}{row['question_count']:>6}{row['recall_at_1']:>10.1%}"
+          f"{row['recall_at_3']:>10.1%}{row['recall_at_k']:>10.1%}"
+          f"{row['reciprocal_rank_at_k']:>8.3f}")
    
 if __name__ == "__main__":  
-    main()
+    rows = main()
+    print(f"{'Type':<18}{'Count':>6}{'Recall@1':>10}{'Recall@3':>10}{'Recall@5':>10}{'MRR@5':>8}")
+    for row in rows:
+        print_row(row)
