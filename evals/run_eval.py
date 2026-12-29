@@ -7,6 +7,7 @@ from advanced_agentic_rag.retrieval.bm25 import BM25Retriever
 import json
 import subprocess
 from datetime import date
+import sys
 
 def main():
     repo_root = Path(__file__).resolve().parents[1]
@@ -35,10 +36,15 @@ def main():
             row_results = aggregate_evaluation_results(filtered_results)
         row_results["type"] = t
         rows.append(row_results)
-    commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True, cwd=repo_root).strip()
-    baseline = {"search": "bm25","k": 5,"commit": commit,"date": date.today().isoformat(),"summary": rows,"results": evaluation_results,}
-    baseline_path = repo_root / "evals" / "results" / "ep03-baseline.json"
-    baseline_path.write_text(json.dumps(baseline, indent=2), encoding="utf-8")
+    if sys.argv and len(sys.argv) > 1:
+        file_name = sys.argv[1].removesuffix(".json")
+        baseline_path = repo_root / "evals" / "results" / f"{file_name}.json"
+        if not baseline_path.exists():
+            commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True, cwd=repo_root).strip()
+            baseline = {"search": "bm25","k": 5,"commit": commit,"date": date.today().isoformat(),"summary": rows,"results": evaluation_results,}
+            baseline_path.write_text(json.dumps(baseline, indent=2), encoding="utf-8")
+        else:
+            raise ValueError(f"File already exists: {baseline_path}")
     return rows
 
 def print_row(row):
@@ -47,6 +53,7 @@ def print_row(row):
           f"{row['reciprocal_rank_at_k']:>8.3f}")
    
 if __name__ == "__main__":  
+    
     rows = main()
     print(f"{'Type':<18}{'Count':>6}{'Recall@1':>10}{'Recall@3':>10}{'Recall@5':>10}{'MRR@5':>8}")
     for row in rows:
