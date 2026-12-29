@@ -4,6 +4,9 @@ from advanced_agentic_rag.evaluation.benchmark_validator import validate_benchma
 from advanced_agentic_rag.evaluation.golden_loader import load_golden_questions
 from advanced_agentic_rag.evaluation.runner import evaluate_retrieval_questions,aggregate_evaluation_results
 from advanced_agentic_rag.retrieval.bm25 import BM25Retriever
+import json
+import subprocess
+from datetime import date
 
 def main():
     repo_root = Path(__file__).resolve().parents[1]
@@ -32,6 +35,10 @@ def main():
             row_results = aggregate_evaluation_results(filtered_results)
         row_results["type"] = t
         rows.append(row_results)
+    commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True, cwd=repo_root).strip()
+    baseline = {"search": "bm25","k": 5,"commit": commit,"date": date.today().isoformat(),"summary": rows,"results": evaluation_results,}
+    baseline_path = repo_root / "evals" / "results" / "ep03-baseline.json"
+    baseline_path.write_text(json.dumps(baseline, indent=2), encoding="utf-8")
     return rows
 
 def print_row(row):
