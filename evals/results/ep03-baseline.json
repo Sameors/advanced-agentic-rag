@@ -1,0 +1,620 @@
+{
+  "search": "bm25",
+  "k": 5,
+  "commit": "fec1b5f",
+  "date": "2026-12-29",
+  "summary": [
+    {
+      "question_count": 30,
+      "recall_at_k": 0.6,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.5,
+      "precision_at_k": 0.14,
+      "reciprocal_rank_at_k": 0.47333333333333333,
+      "type": "all"
+    },
+    {
+      "question_count": 5,
+      "recall_at_k": 1.0,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 1.0,
+      "type": "exact_identifier"
+    },
+    {
+      "question_count": 16,
+      "recall_at_k": 0.5625,
+      "recall_at_1": 0.25,
+      "recall_at_3": 0.4375,
+      "precision_at_k": 0.1125,
+      "reciprocal_rank_at_k": 0.375,
+      "type": "semantic"
+    },
+    {
+      "question_count": 9,
+      "recall_at_k": 0.4444444444444444,
+      "recall_at_1": 0.1111111111111111,
+      "recall_at_3": 0.3333333333333333,
+      "precision_at_k": 0.15555555555555556,
+      "reciprocal_rank_at_k": 0.35555555555555557,
+      "type": "multi_hop"
+    }
+  ],
+  "results": [
+    {
+      "question_id": "EXA-01",
+      "retrieved_ids": [
+        "SEC-104-v2.0",
+        "SEC-106-v1.0",
+        "SEC-107-v1.0",
+        "SEC-108-v1.0",
+        "SEC-105-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "exact_identifier",
+      "expected_ids": [
+        "SEC-104-v2.0"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "EXA-02",
+      "retrieved_ids": [
+        "SEC-104-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "exact_identifier",
+      "expected_ids": [
+        "SEC-104-v1.0"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "EXA-03",
+      "retrieved_ids": [
+        "SEC-106-v1.0",
+        "SEC-104-v2.0",
+        "SEC-107-v1.0",
+        "SEC-108-v1.0",
+        "SEC-105-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "exact_identifier",
+      "expected_ids": [
+        "SEC-106-v1.0"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "EXA-04",
+      "retrieved_ids": [
+        "SEC-107-v1.0",
+        "SEC-104-v2.0",
+        "SEC-106-v1.0",
+        "SEC-108-v1.0",
+        "SEC-105-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "exact_identifier",
+      "expected_ids": [
+        "SEC-107-v1.0"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "EXA-05",
+      "retrieved_ids": [
+        "SEC-108-v1.0",
+        "SEC-104-v2.0",
+        "SEC-106-v1.0",
+        "SEC-107-v1.0",
+        "SEC-105-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "exact_identifier",
+      "expected_ids": [
+        "SEC-108-v1.0"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "SEM-01",
+      "retrieved_ids": [
+        "SEC-104-v2.0",
+        "BUS-501-v1.0",
+        "BUS-503-v1.0",
+        "SEC-106-v1.0",
+        "SEC-107-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "SEC-104-v2.0"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "SEM-02",
+      "retrieved_ids": [
+        "SEC-106-v1.0",
+        "SEC-107-v1.0",
+        "SEC-108-v1.0",
+        "SEC-105-v1.0",
+        "SEC-104-v2.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "SEC-106-v1.0"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "SEM-03",
+      "retrieved_ids": [
+        "SEC-107-v1.0",
+        "ADR-201-v1.0",
+        "RUN-301-v1.0",
+        "FAQ-601-v1.0",
+        "FAQ-602-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "SEC-107-v1.0"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "SEM-04",
+      "retrieved_ids": [
+        "FAQ-602-v1.0",
+        "FAQ-601-v1.0",
+        "FAQ-604-v1.0",
+        "FAQ-603-v1.0",
+        "FAQ-605-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "SEC-108-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "SEM-05",
+      "retrieved_ids": [
+        "SEC-105-v1.0",
+        "RUN-302-v1.0",
+        "TEC-401-v1.0",
+        "FAQ-603-v1.0",
+        "FAQ-602-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "SEC-105-v1.0"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "MUL-01",
+      "retrieved_ids": [
+        "RUN-302-v1.0",
+        "TEC-401-v1.0",
+        "SEC-105-v1.0",
+        "FAQ-603-v1.0",
+        "ADR-206-v1.0"
+      ],
+      "recall_at_k": 0.5,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 0.2,
+      "question_type": "multi_hop",
+      "expected_ids": [
+        "ADR-201-v1.0",
+        "ADR-206-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "MUL-02",
+      "retrieved_ids": [
+        "RUN-301-v1.0",
+        "FAQ-602-v1.0",
+        "BUS-504-v1.0",
+        "TEC-402-v1.0",
+        "RUN-307-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "multi_hop",
+      "expected_ids": [
+        "TEC-402-v1.0",
+        "RUN-301-v1.0"
+      ],
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.5
+    },
+    {
+      "question_id": "MUL-03",
+      "retrieved_ids": [
+        "SEC-106-v1.0",
+        "RUN-304-v1.0",
+        "SEC-104-v2.0",
+        "FAQ-602-v1.0",
+        "FAQ-603-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4,
+      "reciprocal_rank_at_k": 1.0,
+      "question_type": "multi_hop",
+      "expected_ids": [
+        "SEC-104-v2.0",
+        "SEC-106-v1.0"
+      ],
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "MUL-04",
+      "retrieved_ids": [
+        "FAQ-602-v1.0",
+        "FAQ-601-v1.0",
+        "FAQ-604-v1.0",
+        "FAQ-605-v1.0",
+        "RUN-302-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "multi_hop",
+      "expected_ids": [
+        "SEC-105-v1.0",
+        "SEC-108-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "MUL-05",
+      "retrieved_ids": [
+        "FAQ-602-v1.0",
+        "RUN-301-v1.0",
+        "BUS-504-v1.0",
+        "RUN-309-v1.0",
+        "RUN-303-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 0.5,
+      "question_type": "multi_hop",
+      "expected_ids": [
+        "RUN-301-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "MUL-06",
+      "retrieved_ids": [
+        "FAQ-602-v1.0",
+        "FAQ-603-v1.0",
+        "FAQ-601-v1.0",
+        "FAQ-604-v1.0",
+        "FAQ-605-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "multi_hop",
+      "expected_ids": [
+        "RUN-309-v1.0",
+        "BUS-504-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "MUL-07",
+      "retrieved_ids": [
+        "FAQ-602-v1.0",
+        "FAQ-603-v1.0",
+        "FAQ-601-v1.0",
+        "FAQ-604-v1.0",
+        "FAQ-605-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "multi_hop",
+      "expected_ids": [
+        "ADR-204-v1.0",
+        "TEC-406-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "MUL-08",
+      "retrieved_ids": [
+        "RUN-301-v1.0",
+        "RUN-309-v1.0",
+        "RUN-303-v1.0",
+        "BUS-504-v1.0",
+        "FAQ-602-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "multi_hop",
+      "expected_ids": [
+        "RUN-302-v1.0",
+        "FAQ-603-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "MUL-09",
+      "retrieved_ids": [
+        "BUS-505-v1.0",
+        "BUS-502-v1.0",
+        "RUN-307-v1.0",
+        "RUN-302-v1.0",
+        "RUN-306-v1.0"
+      ],
+      "recall_at_k": 0.5,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 0.5,
+      "question_type": "multi_hop",
+      "expected_ids": [
+        "BUS-501-v1.0",
+        "BUS-502-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.5
+    },
+    {
+      "question_id": "SEM-06",
+      "retrieved_ids": [
+        "FAQ-601-v1.0",
+        "FAQ-602-v1.0",
+        "FAQ-604-v1.0",
+        "FAQ-603-v1.0",
+        "FAQ-605-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "RUN-302-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "SEM-07",
+      "retrieved_ids": [
+        "ADR-201-v1.0",
+        "ADR-206-v1.0",
+        "ADR-207-v1.0",
+        "ADR-202-v1.0",
+        "ADR-205-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "BUS-501-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "SEM-08",
+      "retrieved_ids": [
+        "BUS-505-v1.0",
+        "BUS-502-v1.0",
+        "FAQ-601-v1.0",
+        "FAQ-604-v1.0",
+        "FAQ-603-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 0.5,
+      "question_type": "semantic",
+      "expected_ids": [
+        "BUS-502-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "SEM-09",
+      "retrieved_ids": [
+        "BUS-501-v1.0",
+        "BUS-503-v1.0",
+        "BUS-505-v1.0",
+        "BUS-502-v1.0",
+        "BUS-504-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 0.5,
+      "question_type": "semantic",
+      "expected_ids": [
+        "BUS-503-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "SEM-10",
+      "retrieved_ids": [
+        "RUN-307-v1.0",
+        "RUN-302-v1.0",
+        "RUN-301-v1.0",
+        "RUN-306-v1.0",
+        "RUN-303-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 0.25,
+      "question_type": "semantic",
+      "expected_ids": [
+        "RUN-306-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "SEM-11",
+      "retrieved_ids": [
+        "RUN-301-v1.0",
+        "BUS-504-v1.0",
+        "ADR-204-v1.0",
+        "ADR-203-v1.0",
+        "ADR-205-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "RUN-308-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "SEM-12",
+      "retrieved_ids": [
+        "FAQ-601-v1.0",
+        "FAQ-604-v1.0",
+        "FAQ-603-v1.0",
+        "FAQ-605-v1.0",
+        "FAQ-602-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 0.5,
+      "question_type": "semantic",
+      "expected_ids": [
+        "FAQ-604-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0
+    },
+    {
+      "question_id": "SEM-13",
+      "retrieved_ids": [
+        "RUN-306-v1.0",
+        "RUN-301-v1.0",
+        "RUN-303-v1.0",
+        "RUN-307-v1.0",
+        "RUN-305-v1.0"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "reciprocal_rank_at_k": 0.25,
+      "question_type": "semantic",
+      "expected_ids": [
+        "RUN-307-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "SEM-14",
+      "retrieved_ids": [
+        "RUN-306-v1.0",
+        "RUN-301-v1.0",
+        "RUN-307-v1.0",
+        "RUN-303-v1.0",
+        "RUN-305-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "FAQ-605-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "SEM-15",
+      "retrieved_ids": [
+        "RUN-306-v1.0",
+        "RUN-301-v1.0",
+        "RUN-307-v1.0",
+        "RUN-303-v1.0",
+        "RUN-305-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "BUS-504-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    },
+    {
+      "question_id": "SEM-16",
+      "retrieved_ids": [
+        "RUN-301-v1.0",
+        "RUN-306-v1.0",
+        "RUN-303-v1.0",
+        "RUN-307-v1.0",
+        "RUN-308-v1.0"
+      ],
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "reciprocal_rank_at_k": 0.0,
+      "question_type": "semantic",
+      "expected_ids": [
+        "TEC-408-v1.0"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0
+    }
+  ]
+}
