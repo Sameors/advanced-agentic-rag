@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 from advanced_agentic_rag.ingestion.corpus import load_corpus
 from advanced_agentic_rag.evaluation.benchmark_validator import validate_benchmark, check_benchmark_readiness
@@ -13,6 +14,11 @@ def main():
     repo_root = Path(__file__).resolve().parents[1]
     corpus_root = repo_root / "data" / "synthetic" / "nexora" 
     golden_benchmark = repo_root / "evals" / "golden_questions.json"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("name", nargs="?")                    
+    parser.add_argument("--stopwords", action="store_true")
+    parser.add_argument("--stemming", action="store_true")
+    args = parser.parse_args()
     documents, errors = load_corpus(corpus_root)
     if errors:
             raise ValueError(f"Errors occurred while loading corpus: {errors}")
@@ -23,7 +29,7 @@ def main():
         print(f"Incomplete retrieval questions: {incomplete_ids}")
         print(f"Number of incomplete questions: {len(incomplete_ids)}")
         raise ValueError(f"Incomplete retrieval questions found: {incomplete_ids}")
-    retriever = BM25Retriever(documents)
+    retriever = BM25Retriever(documents, stopwords=args.stopwords, stemming=args.stemming)
     evaluation_results = evaluate_retrieval_questions(questions,retriever,k=5,)
     print(f"Documents: {len(documents)}, Questions: {len(questions)}, Evaluated: {len(evaluation_results)}")
     question_types = ["all", "exact_identifier" ,"semantic",  "multi_hop",]
@@ -36,12 +42,16 @@ def main():
             row_results = aggregate_evaluation_results(filtered_results)
         row_results["type"] = t
         rows.append(row_results)
-    if sys.argv and len(sys.argv) > 1:
-        file_name = sys.argv[1].removesuffix(".json")
+  
+    if args.name:
+        file_name = args.name.removesuffix(".json")
         baseline_path = repo_root / "evals" / "results" / f"{file_name}.json"
         if not baseline_path.exists():
-            commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True, cwd=repo_root).strip()
-            baseline = {"search": "bm25","k": 5,"commit": commit,"date": date.today().isoformat(),"summary": rows,"results": evaluation_results,}
+            commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True, 
+                                             cwd=repo_root).strip()
+            baseline = {"search": "bm25","k": 5,"commit": commit,"date": date.today().isoformat(),
+                        "summary": rows,"results": evaluation_results,"stopwords": args.stopwords, 
+                        "stemming": args.stemming}
             baseline_path.write_text(json.dumps(baseline, indent=2), encoding="utf-8")
         else:
             raise ValueError(f"File already exists: {baseline_path}")
