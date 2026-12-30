@@ -1,5 +1,6 @@
 import re
 from collections.abc import Sequence
+from advanced_agentic_rag.retrieval.text_cleaning import clean_tokens
         
 from rank_bm25 import BM25Okapi
 
@@ -9,12 +10,16 @@ from advanced_agentic_rag.core.models import Document, SearchResult
 class BM25Retriever:
     """Keyword-based document retriever using Okapi BM25."""
 
-    def __init__(self, documents: Sequence[Document]):
+    def __init__(self, documents: Sequence[Document], stemming: bool = False, stopwords: bool = False):
         self.documents = []
         self.tokenized_corpus = []
+        self.stopwords = stopwords
+        self.stemming = stemming
         
         for doc in documents:
             tokens = self._tokenize(doc.content)
+            tokens = clean_tokens(tokens, stopwords=self.stopwords, stemming=self.stemming)
+            
             if tokens:
                 self.documents.append(doc)
                 self.tokenized_corpus.append(tokens)
@@ -56,6 +61,7 @@ class BM25Retriever:
             return []
 
         tokens = self._tokenize(query)
+        tokens = clean_tokens(tokens, stopwords=self.stopwords, stemming=self.stemming)
 
         if not tokens:
             return []

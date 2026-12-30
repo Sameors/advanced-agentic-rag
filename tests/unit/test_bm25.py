@@ -186,3 +186,13 @@ def test_search_filters_superseded_documents():
     assert all(result.document.metadata["status"] == "superseded" for result in results)
     assert any(result.document.id == "SEC-104-v1.0" for result in results)
     assert all(result.document.id != "SEC-104-v2.0" for result in results)
+    
+def test_stemming_cleans_document_and_query():
+    documents = [Document(id="doc1", content="refund policy")]
+
+    plain = BM25Retriever(documents)
+    assert plain.search("policies") == []
+
+    stemmed = BM25Retriever(documents, stemming=True)
+    results = stemmed.search("policies")
+    assert results[0].document.id == "doc1"
