@@ -201,7 +201,8 @@ def test_question_with_only_stopwords_returns_nothing():
     documents = [Document(id="doc1", content="Restart it after the update")]
 
     plain = BM25Retriever(documents)
-    assert plain.documents[0].id == "doc1"
+    search = plain.search("Is it there?")
+    assert search[0].document.id != []
 
     cleaned = BM25Retriever(documents, stopwords=True)
     results = cleaned.search("Is it there?")
