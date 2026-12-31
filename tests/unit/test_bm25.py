@@ -202,7 +202,7 @@ def test_question_with_only_stopwords_returns_nothing():
 
     plain = BM25Retriever(documents)
     search = plain.search("Is it there?")
-    assert search[0].document.id != []
+    assert search[0].document.id == "doc1"
 
     cleaned = BM25Retriever(documents, stopwords=True)
     results = cleaned.search("Is it there?")
